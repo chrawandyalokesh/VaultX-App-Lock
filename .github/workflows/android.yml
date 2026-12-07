@@ -26,6 +26,15 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Project found at: $PROJECT_DIR"
 
+      - name: Fix Missing VX Style
+        run: |
+          mkdir -p "$PROJECT_DIR/app/src/main/res/values"
+          cat > "$PROJECT_DIR/app/src/main/res/values/vx_style.xml" <<'EOF'
+          <resources>
+              <style name="VX" parent="Theme.Material3.DayNight.NoActionBar" />
+          </resources>
+          EOF
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
