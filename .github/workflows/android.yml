@@ -21,8 +21,12 @@ jobs:
 
       - name: Extract Project ZIP
         run: |
-          unzip -q Secure-Lock-Package-Renamed.zip -d extracted
+          unzip -q Secure-Lock-APK.zip -d extracted
           PROJECT_DIR=$(dirname "$(find extracted -name settings.gradle.kts -print -quit)")
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Android project not found in ZIP"
+            exit 1
+          fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Project found at: $PROJECT_DIR"
 
