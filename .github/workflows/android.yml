@@ -1,4 +1,4 @@
-name: VaultX APK Build
+name: Secure Lock APK Build
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract Project ZIP
         run: |
-          unzip -q VaultX-App-Lock.zip -d extracted
+          unzip -q Secure-Lock-Package-Renamed.zip -d extracted
           PROJECT_DIR=$(dirname "$(find extracted -name settings.gradle.kts -print -quit)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Project found at: $PROJECT_DIR"
@@ -46,5 +46,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: VaultX-APK
+          name: Secure-Lock-APK
           path: extracted/**/app/build/outputs/apk/debug/*.apk
